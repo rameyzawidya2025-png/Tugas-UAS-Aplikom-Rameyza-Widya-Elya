@@ -1,0 +1,205 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage{eumat}
+
+\begin{document}
+\begin{eulernotebook}
+\begin{eulercomment}
+PEKAN 13-14: MENGGUNAKAN EMT UNTUK STATISTIKA\\
+Mata Kuliah: Aplikadi Komputer\\
+Topik: Menggunakan EMT untuk Visualisasi dan Komputasi Statistika\\
+\end{eulercomment}
+\eulersubheading{}
+\begin{eulercomment}
+1. Statistika Deskriptif (Rata-rata, Median, dan Simpangan Baku)\\
+Rata-rata (mean) mengukur nilai pusat dari sekumpulan data, median
+adalah nilai tengah setelah data diurutkan, sedangkan simpangan baku
+(standard deviation) mengukur seberapa jauh penyebaran data dari nilai
+rata-ratanya.
+
+Contoh soal:\\
+Hasil nilai ujian 10 mahasiswa pada kelas kalkulus terapan adalah:\\
+78,85,62,90,88,74,95,81,69,84. Tentukan rata-rata, median, simpangan
+baku, serta buatlah diagram kotaknya.
+\end{eulercomment}
+\begin{eulerprompt}
+>x = [78, 85, 62, 90, 88, 74, 95, 81, 69, 84];
+>mean(x)
+\end{eulerprompt}
+\begin{euleroutput}
+  80.6
+\end{euleroutput}
+\begin{eulerprompt}
+>median(x)
+\end{eulerprompt}
+\begin{euleroutput}
+  82.5
+\end{euleroutput}
+\begin{eulerprompt}
+>dev(x)
+\end{eulerprompt}
+\begin{euleroutput}
+  10.0686532256
+\end{euleroutput}
+\begin{eulerprompt}
+>boxplot(x)
+\end{eulerprompt}
+\begin{eulercomment}
+Penjelasan Hasil:\\
+Perintah mean(x) menghasilkan nilai rata-rata kelas sebesar 80.6,
+median(x) menghasilkan 82.5, dan dev(x) menghasilkan simpangan baku
+sebesar 10.08. Grafik boxplot memperlihatkan sebaran kuartil data
+serta memastikan tidak ada nilai pencilan (outlier) yang ekstrem.\\
+\end{eulercomment}
+\eulersubheading{}
+\begin{eulercomment}
+2. Regresi Linier / Metode Kuadrat Terkecil\\
+Dalam buku Bittinger (bab fungsi beberapa variabel/optimasi), metode
+kuadrat terkecil digunakan untuk mencari garis lurus terbaik y= mx+b
+yang meminimalkan jumlah kuadrat galat dari sekumpulan titik data
+(xi,yi).
+
+Contoh soal:\\
+Data biaya iklan x (dalam juta rupiah) dan penjualan produk y (dalam
+ribu unit) selama 6 bulan tercatat sebagai berikut: x = [1, 2, 3, 4,
+5, 6] dan y = [12, 19, 25, 31, 38, 43].\\
+Tentukan persamaan garis regresi liniernya dan gambarkan grafik
+titik(scatter plot) beserta garis regresinya.
+\end{eulercomment}
+\begin{eulerprompt}
+>x = [1, 2, 3, 4, 5, 6];
+>y = [12, 19, 25, 31, 38, 43];
+>p = polyfit(x, y, 1) // Mencari koefisien garis regresi derajat 1
+\end{eulerprompt}
+\begin{euleroutput}
+  [6.2,  6.22857]
+\end{euleroutput}
+\begin{eulerprompt}
+>x = [1, 2, 3, 4, 5, 6];
+>y = [12, 19, 25, 31, 38, 43]; 
+>p = polyfit(x, y, 1) // Mencari koefisien garis regresi derajat 1
+\end{eulerprompt}
+\begin{euleroutput}
+  [6.2,  6.22857]
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d(x, y, points=1, style="o"): // Menggambar titik data
+\end{eulerprompt}
+\eulerimg{27}{images/Pekan 13-14-001.png}
+\begin{eulerprompt}
+>plot2d("polyval(p, x)", add=1, color=red): // Menambahkan garis regresi
+\end{eulerprompt}
+\eulerimg{27}{images/Pekan 13-14-002.png}
+\begin{eulercomment}
+Penjelasan hasil:\\
+Vektor hasil p memberikan nilai konstanta dan gradien [5.8, 6.3429],
+sehingga persamaan regresinya adalah y = 6,34x + 5,8. Artinya, setiap
+kenaikan biaya iklan sebesar 1 juta rupiah diprediksi meningkatkan
+penjualan sekitar 6.340 unit.\\
+\end{eulercomment}
+\eulersubheading{}
+\begin{eulercomment}
+3. Fungsi Kepadatan Peluang\\
+Pada variabel acak kontinu (dibahas di bab integral/peluang buku
+Bittinger), peluang suatu kejadian di antara interval [a, b] adalah
+luas daerah di bawah kurva fungsi kepadatan peluang.
+
+Contoh soal:\\
+Waktu tunggu pelayanan (dalam menit) dimodelkan dengan fungsi
+kepadatan eksponensial f(x) = 0,2 e\textasciicircum{}\{-0,2x\} untuk x kurang dari sama
+dengan 0. Hitung peluang seorang pelanggan menunggu antara 2 hingga 5
+menit, lalu gambarkan kurvanya.
+\end{eulercomment}
+\begin{eulerprompt}
+>function f(x) &= 0.2*exp(-0.2*x)
+\end{eulerprompt}
+\begin{euleroutput}
+  
+                                    - 0.2 x
+                               0.2 E
+  
+\end{euleroutput}
+\begin{eulerprompt}
+>integrate("f(x)", 2, 5) // Menghitung peluang dengan integral tentu
+\end{eulerprompt}
+\begin{euleroutput}
+  0.302440604864
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("f(x)", 0, 15, title="Kurva Kepadatan Peluang"):
+\end{eulerprompt}
+\eulerimg{27}{images/Pekan 13-14-003.png}
+\begin{eulercomment}
+Penjelasan Hasil:\\
+Hasil integral tentu dari x = 2 sampai x = 5 adalah 0,3024 (atau
+sekitar 30,24\%). Grafik menunjukkan kurva meluruh secara eksponensial
+seiring bertambahnya waktu tunggu.\\
+\end{eulercomment}
+\eulersubheading{}
+\begin{eulercomment}
+4. Distribusi Normal\\
+Distribusi normal adalah distribusi peluang kontinu berbentuk lonceng
+yang simetris terhadap nilai rata-rata dengan lebar sebaran ditentukan
+oleh simpangan baku.
+
+Contoh hasil:\\
+Tinggi badan mahasiswa berdistribusi normal dengan rata-rata \textbackslash{}mu =
+168cm dan simpangan baku \textbackslash{}sigma = 6cm. Berapa peluang memilih secara
+acak mahasiswa dengan tinggi badan kurang dari 175 cm? Gambarkan kurva
+distribusinya.
+\end{eulercomment}
+\begin{eulerprompt}
+>mu = 168; sigma = 6;
+>normaldis(175, mu, sigma) // Menghitung peluang kumulatif P(X <= 175)
+\end{eulerprompt}
+\begin{euleroutput}
+  0.878327495426
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d("qnormal(x, mu, sigma)", 145, 190, title="Distribusi Normal Tinggi Badan"):
+\end{eulerprompt}
+\eulerimg{27}{images/Pekan 13-14-004.png}
+\begin{eulercomment}
+Penjelasan Hasil:\\
+Nilai fungsi distribusi kumulatif menghasilkan 0,8783, yang berarti
+terdapat 87,83\% peluang mahasiswa memiliki tinggi badan di bawah
+175cm.\\
+\end{eulercomment}
+\eulersubheading{}
+\begin{eulercomment}
+5. Simulasi Data Acak \% Histogram\\
+Simulasi data acak digunakan untuk memodelkan fenomena statistik dalam
+jumlah besar (Hukum Bilangan Besar), sedangkan histogram menampilkan
+distribusi frekuensi dari data kontinu yang telah dikelompokkan ke
+dalam interval kelas.
+
+Contoh soal:\\
+Bangkitkan 500 data acak yang berdistribusi normal dengan rata-rata 50
+dan simpangan baku 10. Hitung rata-rata sampel hasil simulasi dan
+gambarkan histogramnya.
+\end{eulercomment}
+\begin{eulerprompt}
+>data = normal(1, 500)*10 + 50;
+>mean(data)
+\end{eulerprompt}
+\begin{euleroutput}
+  50.138894419
+\end{euleroutput}
+\begin{eulerprompt}
+>dev(data)
+\end{eulerprompt}
+\begin{euleroutput}
+  10.2902577491
+\end{euleroutput}
+\begin{eulerprompt}
+>plot2d(data, >histogram, n=15):
+\end{eulerprompt}
+\eulerimg{27}{images/Pekan 13-14-005.png}
+\begin{eulercomment}
+Penjelasan hasil:\\
+Setiap kali baris data dijalankan ulang (tekan ENTER), angka acak akan
+berubah, namun nilai mean(data) akan selalu mendekati 50 dan dev(data)
+mendekati 10. Histogram yang terbentuk menyerupai kurva lonceng
+simetris.
+\end{eulercomment}
+\end{eulernotebook}
+\end{document}

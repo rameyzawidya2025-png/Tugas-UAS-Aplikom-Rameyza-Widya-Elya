@@ -1,0 +1,182 @@
+﻿% PEKAN 9-10: MENGGUNAKAN EMT UNTUK KALKULUS
+%% Mata Kuliah: Aplikasi Komputer
+%% Topik: EMT untuk Kalkulus
+%% ---
+%% Latihan 1: Definisi Fungsi Satu Variabel, Perhitungan Nilai, dan
+% Grafik
+%% ---
+%% 1. Fungsi Polinomial:  
+>function f1(x) := x^3 - 3*x
+>f1(2)
+2
+>f1(-2:2)
+[-2,  2,  0,  -2,  2]
+>aspect(1.5); plot2d("f1(x)", -3, 3):
+ %image% Pekan 9-10-001.png
+% Penjelasan:
+%% Fungsi f1(x) = x^3 - 3x didefinisikan secara numerik. Nilai f1(2) = 2,
+% dan untuk input vektor [-2, -1, 0, 1, 2]$ dihasilkan nilai [-2, 2, 0,
+% -2, 2]. Grafiknya menunjukkan kurva kubik simetris terhadap titik
+% asal.
+%% ---
+%% 2. Fungsi Rasional:
+>function f2(x) := (x^2 - 1)/(x^2 + 1)
+>f2(0), f2(3)
+-1
+0.8
+>f2(-5:5)
+[0.923077,  0.882353,  0.8,  0.6,  0,  -1,  0,  0.6,  0.8,  0.882353,
+0.923077]
+>aspect(1.5); plot2d("f2(x)", -5, 5):
+ %image% Pekan 9-10-002.png
+% Penjelasan:
+%% Fungsi rasional f2(x) = {x^2 - 1}/{x^2 + 1} terdefinisi untuk seluruh
+% bilangan riil karena penyebutnya tidak pernah nol. Untuk x=0,
+% diperoleh nilai -1. Grafik menunjukkan asimtot horizontal di y = 1.
+%% ---
+%% 3. Fungsi Trigonometri:
+>function f3(x) := sin(2*x) + cos(x)
+>f3(pi/2)
+0
+>f3(linspace(0, 2*pi, 5))
+[1,  0.896802,  -1.76007,  0.14204,  -0.278768,  1]
+>aspect(1.5); plot2d("f3(x)", 0, 2*pi):
+ %image% Pekan 9-10-003.png
+% Penjelasan:
+%% Fungsi kombinasi gelombang trigonometri f3(x) = sin(2x) +
+% cos(x)dievaluasi pada interval [0, 2pi]. Untuk x = pi/2, hasilnya
+% adalah 0. Perintah linspace digunakan untuk membuat rentang nilai
+% dalam bentuk vektor.
+%% ---
+%% 4. Fungsi Eksponensial dan Logaritma:
+>function f4(x) := exp(-x)*log(x+1)
+>f4(1)
+0.254994597434
+>f4(0:0.5:3)
+[0,  0.245927,  0.254995,  0.204452,  0.148681,  0.102833,  0.0690195]
+>aspect(1.5); plot2d("f4(x)", 0, 5):
+ %image% Pekan 9-10-004.png
+% Penjelasan:
+%% Fungsi f4(x) = e^{-x} ln(x+1) hanya terdefinisi untuk x > -1. Hasil
+% evaluasi f4(1) approx 0,2549. Grafiknya meningkat pada mulanya lalu
+% meluruh mendekati 0 seiring membesarnya nilai x.
+%% ---
+%% 5. Fungsi Akar 
+>function f5(x) &= sqrt(x^2 + 4)
+
+                                   2
+                             sqrt(x  + 4)
+
+>f5(0)
+2
+>f5(-3:3)
+[3.60555,  2.82843,  2.23607,  2,  2.23607,  2.82843,  3.60555]
+>aspect(1.5); plot2d("f5(x)", -4, 4):
+ %image% Pekan 9-10-005.png
+% Penjelasan:
+%% Fungsi f5(x) didefinisikan secara simbolik menggunakan simbol &=.
+% Nilai fungsi di titik x=0 adalah 2. Grafik membentuk kurva hiperbola
+% simetris di atas sumbu-x.
+%% ---
+%% Latihan : Fungsi Dua Variabel, Pergitungan Nilai, dan Grafik 3D
+%% ---
+%% fungsi 2 variabel: g(x,y)=x^2-y^2
+>function g(x,y) := x^2 - y^2
+>g(2, 3)
+-5
+>g([1, 2], [3, 4])
+[-8,  -12]
+>plot3d("g(x,y)", r=3):
+ %image% Pekan 9-10-006.png
+% Penjelasan:
+%% Fungsi dua variabel g(x,y) = x^2 - y^2 menerima dua masukan. Nilai
+% g(2,3) = 2^2 - 3^2 = -5. Grafik 3D yang dihasilkan menggunakan
+% perintah plot3d membentuk permukaan pelana (paraboloid hiperbolik).
+%% ---
+%% Latihan 2: Menghitung Limit Fungsi dan Grafik
+%% ---
+%% 1. Fungsi Rasional:
+%% f1(x) = (x^2 - 4)/(x - 2)
+%% Limit di x = 2 (Bentuk Tak Tentu 0/0)
+>$showev('limit((x^2-4)/(x-2), x, 2))
+ %image% Pekan 9-10-007.png
+% // latex: \lim_{x\rightarrow 2}{\frac{x^2-4}{x-2}}=4
+>aspect(1.5); plot2d("(x^2-4)/(x-2)", 0, 4); plot2d(2, 4, >points, style="ow", >add):
+ %image% Pekan 9-10-008.png
+% 2. Fungsi Trigonometri:
+%% f2(x) = (1 - cos(x))/x^2
+%% Limit di x = 0
+>$showev('limit((1-cos(x))/x^2, x, 0))
+ %image% Pekan 9-10-009.png
+% // latex: \lim_{x\rightarrow 0}{\frac{1-\cos x}{x^2}}=\frac{1}{2}
+>plot2d("(1-cos(x))/x^2", -pi, pi); plot2d(0, 1/2, >points, style="ow", >add):
+ %image% Pekan 9-10-010.png
+% 3. Fungsi Eksponensial:
+%% f5(x) = (1 + 2/x)^x
+%% Limit saat x mendekati inf (Bentuk Bilangan Euler e)
+>$showev('limit((1+2/x)^x, x, inf))
+ %image% Pekan 9-10-011.png
+% // latex: \lim_{x\rightarrow \infty }{\left(\frac{2}{x}+1\right)^{x}}=e^2
+>plot2d("(1+2/x)^x", 1, 100):
+ %image% Pekan 9-10-012.png
+% ---
+%% Latihan 3: Turunan, Anti Turunan, Integral Tentu, Luas Daerah, Volume
+% Benda Putar, Panjang Kurva, dan Kurvatur
+%% ---
+%% 1. Anti Turunan dan Integral Tentu Fungsi Biasa
+%% Fungsi Rasional: f2(x) = 1/(x^2 + 1)
+>$showev('integrate(1/(x^2 + 1), x))
+ %image% Pekan 9-10-013.png
+% // latex: \int {\frac{1}{x^2+1}}{\;dx}=\arctan x
+>$showev('integrate(1/(x^2 + 1), x, 0, 1))
+ %image% Pekan 9-10-014.png
+% // latex: \int_{0}^{1}{\frac{1}{x^2+1}\;dx}=\frac{\pi}{4}
+>plot2d("1/(x^2 + 1)", -2, 2):
+ %image% Pekan 9-10-015.png
+% 2. Integral Fungsi yang Tidak Memiliki Anti Turunan Eksak
+%% Fungsi Distribusi Normal: g1(x) = exp(-x^2)
+>$showev('integrate(exp(-x^2), x, 0, 1))
+ %image% Pekan 9-10-016.png
+% // latex: \int_{0}^{1}{e^ {- x^2 }\;dx}=\frac{\sqrt{\pi}\,\mathrm{erf}\left(1  \right)}{2}
+>integrate("exp(-x^2)", 0, 1)
+0.746824132812
+>x=0:0.05:1; plot2d(x, exp(-(x+0.05)^2), >bar); plot2d("exp(-x^2)", 0, 1, >add):
+ %image% Pekan 9-10-017.png
+% 3. Luas Daerah Antara Dua Kurva yang Berpotongan
+%% Perpotongan kurva y1 = x + 2 dan y2 = x^2.
+>a=solve("x+2 - x^2", -1), b=solve("x+2 - x^2", 2)
+-1
+2
+>$showev('integrate(x+2 - x^2, x, -1, 2))
+ %image% Pekan 9-10-018.png
+% // latex: \int_{-1}^{2}{-x^2+x+2\;dx}=\frac{9}{2}
+>x=linspace(-1, 2, 200); xi=flipx(x);
+>plot2d("x+2", -1.5, 2.5); plot2d("x^2", >add);
+>plot2d(x|xi, (x+2)|(xi^2), >filled, style="|", fillcolor=1, >add):
+ %image% Pekan 9-10-019.png
+% 4. Volume Benda Putar Memutari Sumbu-X
+%% Kurva y = sqrt(x) diputar mengelilingi sumbu-x dari x = 0 sampai x =
+% 4.
+>$showev('integrate(pi*(sqrt(x))^2, x, 0, 4))
+ %image% Pekan 9-10-020.png
+% // latex: \pi\,\int_{0}^{4}{x\;dx}=8\,\pi
+>plot2d("sqrt(x)", 0, 4):
+ %image% Pekan 9-10-021.png
+% 5. Panjang Kurva Koordinat Kartesius
+%% Panjang kurva y = (2/3)*x^(3/2) dari x = 0 sampai x = 3.
+>$showev('integrate(sqrt(1 + diff((2/3)*x^(3/2), x)^2), x, 0, 3))
+ %image% Pekan 9-10-022.png
+% // latex: \int_{0}^{3}{\sqrt{x+1}\;dx}=\frac{14}{3}
+>plot2d("(2/3)*x^(3/2)", 0, 3):
+ %image% Pekan 9-10-023.png
+% 6. Kurvatur
+%% Formulasi Kartesius: y = f(x)
+>function f(x) &= x^2
+
+                                   2
+                                  x
+
+>function k1(x) &= (diff(f(x),x,2))/(1 + diff(f(x),x)^2)^(3/2); $'k1(x)=k1(x)
+ %image% Pekan 9-10-024.png
+% // latex: {\it k_1}\left(x\right)=\frac{2}{\left(4\,x^2+1\right)^{\frac{3}{2}  }}
+>

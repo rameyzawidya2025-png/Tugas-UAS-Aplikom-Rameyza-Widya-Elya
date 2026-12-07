@@ -1,0 +1,143 @@
+﻿// LAPORAN TUGAS PEKAN 2: PENGENALAN DAN EKSPLORASI EULER MATH TOOLBOX (EMT)
+// Mata Kuliah: Aplikasi Komputer
+// Materi: Pendahuluan dan Pengenalan Cara Kerja EMT
+
+// =========================================================================
+// BAB 1: PENDAHULUAN & CARA KERJA EMT
+// Euler Math Toolbox (EMT) adalah sistem terintegrasi yang menggabungkan
+// kernel numerik Euler dan sistem aljabar komputer Maxima.
+// EMT dikembangkan oleh Prof. R. Grothmann dari Universitas Eichstätt, Jerman.
+// EMT berorientasi pada baris perintah (command line). Komentar atau teks
+// penjelasan diawali dengan // atau menggunakan format markup komentar.
+
+// Contoh Sintaks & Tampilan Perintah EMT
+>r=1.25; pi*r^2, 2*pi*r
+4.90873852123
+7.85398163397
+>r := 1.25 // Menggunakan := sebagai ganti =
+1.25
+>sin(45°), cos(pi), log(sqrt(E))
+0.707106781187
+-1
+0.5
+>(sqrt(5)+1)/2, %^2 - % + 1
+1.61803398875
+2
+>a=3; b=4; c=sqrt(a^2+b^2)
+5
+>1miles
+1609.344
+>4km -> miles, 4inch -> mm"
+2.48548476895
+Commands must be separated by semicolon or comma!
+Found: " (character 34)
+You can disable this in the Options menu.
+Error in:
+4km -> miles, 4inch -> mm" ...
+                         ^
+>10miles -> km"
+Commands must be separated by semicolon or comma!
+Found: " (character 34)
+You can disable this in the Options menu.
+Error in:
+10miles -> km" ...
+             ^
+>1.5hours -> minutes"
+Commands must be separated by semicolon or comma!
+Found: " (character 34)
+You can disable this in the Options menu.
+Error in:
+1.5hours -> minutes" ...
+                   ^
+>pi
+3.14159265359
+>long pi
+3.14159265359
+>short pi
+3.1416
+>fraction pi
+312689/99532
+>1/7 + 1/4, fraction %
+0.392857142857
+11/28
+>defformat; // Mengembalikan format tampilan ke pengaturan awal
+>a=4; b=15; c=2; // Menyelesaikan ax^2 + bx + c = 0
+>D=sqrt(b^2/(a^2*4) - c/a);
+>-b/(2*a) + D, -b/(2*a) - D
+-0.138444501319
+-3.61155549868
+>listvar
+r                   1.25
+a                   4
+b                   15
+c                   2
+D                   1.73655549868123
+>remvalue a, b, c, D
+>v=[4,5,6,3,2,1]
+[4,  5,  6,  3,  2,  1]
+>A=[1,2,3;4,5,6;7,8,9]
+            1             2             3 
+            4             5             6 
+            7             8             9 
+>c=1:5
+[1,  2,  3,  4,  5]
+>w=0:0.1:1
+[0,  0.1,  0.2,  0.3,  0.4,  0.5,  0.6,  0.7,  0.8,  0.9,  1]
+>mean(w^2)
+0.35
+>nilai=[75, 80, 85, 90, 95]
+[75,  80,  85,  90,  95]
+>rataRata=mean(nilai)
+85
+>z=2+3*I, re(z), im(z), conj(z), arg(z)
+2+3i
+2
+3
+2-3i
+0.982793723247
+>sqrt(complex(-1))
+0+1i
+>&(a+b)^2
+
+                                      2
+                               (b + a)
+
+>&expand((a+b)^2), &factor(x^2+5*x+6)
+
+                            2            2
+                           b  + 2 a b + a
+
+
+                           (x + 2) (x + 3)
+
+>&solve(a*x^2 + b*x + c, x)
+
+                     2                         2
+             - sqrt(b  - 4 a c) - b      sqrt(b  - 4 a c) - b
+        [x = ----------------------, x = --------------------]
+                      2 a                        2 a
+
+>p1 &= x^3 + 2*x; &diff(p1, x)
+
+                                  2
+                               3 x  + 2
+
+>&factor(x^2+8*x+15)
+
+                           (x + 3) (x + 5)
+
+>&diff(4*x^4 - 3*x^2 + 7*x - 12, x)
+
+                               3
+                           16 x  - 6 x + 7
+
+>&integrate(3*x^2 + 2*x, x, 1, 3)
+
+                                  34
+
+>
+>
+>
+>
+>
+>

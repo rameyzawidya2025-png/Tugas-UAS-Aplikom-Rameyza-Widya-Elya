@@ -1,0 +1,82 @@
+﻿// PEKAN 7-8: PENGGUNAAN SOFTWARE EMT UNTUK PLOT 3D
+// Mata Kuliah: Aplikasi Komputer
+// Topik: Visualisasi 3D dengan EMT
+
+// =========================================================================
+// BAGIAN 1: PENDAHULUAN DAN KONSEP PROYEKSI RUANG 3D
+// Grafis 3D pada Euler Math Toolbox (EMT) digunakan untuk memvisualisasikan
+// fungsi dua variabel z = f(x,y), kurva ruang parametrik, serta permukaan implisit.
+// Secara default, EMT menggunakan proyeksi sentral dari kuadran xy positif
+// menuju titik asal (0,0,0).
+// Parameter r menentukan rentang domain simetris [-r, r] pada bidang xy.
+// Parameter aspect mengatur rasio tampilan grafik.
+
+>aspect(1.5); plot3d("x^2+sin(y)", r=pi):
+ %image% Pekan 7-8-001.png
+>plot3d("x^2+y^2"):
+ %image% Pekan 7-8-002.png
+>plot3d("x^2+y^2", n=80, grid=20):
+ %image% Pekan 7-8-003.png
+>plot3d("exp(-(x^2+y^2)/5)", r=10, n=80, fscale=4, scale=1.2, frame=3):
+ %image% Pekan 7-8-004.png
+>plot3d("x^2+y", distance=3, zoom=2, angle=0, height=0):
+ %image% Pekan 7-8-005.png
+>plot3d("x^4+y^2", a=0, b=1, c=-1, d=1, angle=-20, height=20, center=[0.4,0,0], zoom=5):
+ %image% Pekan 7-8-006.png
+>plot3d("5*exp(-x^2-y^2)", r=2, <fscale, <scale, distance=13, height=50, center=[0,0,-2], frame=3):
+ %image% Pekan 7-8-007.png
+>plot3d("1/(x^2+y^2+1)", r=5, >polar, >fscale, >hue, n=100, >contour, color=gray):
+ %image% Pekan 7-8-008.png
+>function f(r) := exp(-r/2)*cos(r)
+>plot3d("f(x^2+y^2)", >polar, scale=[1,1,0.4], r=2*pi, frame=3, zoom=4):
+ %image% Pekan 7-8-009.png
+>plot3d("x^2+1", a=-1, b=1, rotate=true, grid=5):
+ %image% Pekan 7-8-010.png
+>plot3d("x", "x^2+y^2", "y", r=2, zoom=3.5, frame=3):
+ %image% Pekan 7-8-011.png
+>plot3d("exp(-x^2-y^2)", r=2, n=100, level="thin", >contour, >spectral, fscale=1, scale=1.1, angle=45):
+ %image% Pekan 7-8-012.png
+>plot3d("x^2-y^2", a=0, b=1, c=0, d=1, angle=220, level=-1:0.2:1, color=redgreen):
+ %image% Pekan 7-8-013.png
+>plot3d("x^2+y^4", >cp, cpcolor=green, cpdelta=0.2):
+ %image% Pekan 7-8-014.png
+>figure(3,3); ...
+>for i=1:9; ...
+>figure(i); plot3d("x^2+y^2", spectral=i, >contour, >cp, <frame, zoom=4); ...
+>end; ...
+>figure(0):
+ %image% Pekan 7-8-015.png
+>plot3d("-x^2-y^2", hue=true, light=[0,1,1], amb=0):
+ %image% Pekan 7-8-016.png
+>plot3d("x^2+y^2", >transparent, grid=10, wirecolor=red):
+ %image% Pekan 7-8-017.png
+>plot3d("x^2+y^3+z*y-1", r=5, implicit=3):
+ %image% Pekan 7-8-018.png
+>plot3d("x^2+y^2+4*x*z+z^3", >implicit, r=2, zoom=2.5):
+ %image% Pekan 7-8-019.png
+>t = linspace(0, 2*pi, 180); s = linspace(-pi/2, pi/2, 90)'; ...
+>x = cos(s)*cos(t); y = cos(s)*sin(t); z = sin(s); ...
+>plot3d(x, y, z, >hue, color=blue, <frame, grid=[10,20]):
+ %image% Pekan 7-8-020.png
+>t = linspace(0, 8*pi, 500); ...
+>plot3d(sin(t), cos(t), t/10, >wire, zoom=3):
+ %image% Pekan 7-8-021.png
+>x = -1:0.1:1; y = x'; z = x^2 + y^2; ...
+>xa = (x|1.1) - 0.05; ya = (y_1.1) - 0.05; ...
+>plot3d(xa, ya, z, bar=true):
+ %image% Pekan 7-8-022.png
+>plot3d("3*x^2 + 2*y^2", a=-2, b=2, c=-2, d=2, >spectral, >contour, n=100):
+ %image% Pekan 7-8-023.png
+>plot3d("x^2/9 + y^2/4 + z^2 - 1", r=3, >implicit, n=60):
+ %image% Pekan 7-8-024.png
+>t = linspace(0, 10*pi, 1000); ...
+>plot3d(t*cos(t), t*sin(t), t, >wire, linewidth=2, wirecolor=red, zoom=3):
+ %image% Pekan 7-8-025.png
+>plot3d("x", a=0, b=2, rotate=2, grid=15, >hue, color=cyan):
+ %image% Pekan 7-8-026.png
+>u = linspace(0, 2*pi, 100); v = linspace(0, 2*pi, 50)'; ...
+>x = (3 + cos(v))*cos(u); y = (3 + cos(v))*sin(u); z = sin(v); ...
+>plot3d(x, y, z, >hue, color=orange, <frame, grid=[15,30]):
+ %image% Pekan 7-8-027.png
+>
+>
